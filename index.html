@@ -315,7 +315,7 @@
     <div class="title">All-time</div>
     <div class="row"><span>Wins</span><b id="recWins">0</b></div>
     <div class="row"><span>Losses</span><b id="recLosses">0</b></div>
-    <div class="title">Current Series (best of 5)</div>
+    <div class="title">Current Series (best of 3)</div>
     <div class="row"><span>You</span><b id="recSeriesYou">0</b></div>
     <div class="row"><span>AI</span><b id="recSeriesAI">0</b></div>
     <div class="title">Series Won / Lost</div>
@@ -359,7 +359,7 @@
     <div class="summary-stats">
       <div class="row"><span>Game Type:</span><b id="summaryGameType">Straight Gin</b></div>
       <div class="row"><span>All-Time Wins / Losses:</span><b id="summaryRecord">0 - 0</b></div>
-      <div class="row"><span>Best of 5 Series Score:</span><b id="summarySeriesScore">0 - 0</b></div>
+      <div class="row"><span>Best of 3 Series Score:</span><b id="summarySeriesScore">0 - 0</b></div>
       <div class="row"><span>Series Wins / Losses:</span><b id="summarySeriesWinsLosses">0 - 0</b></div>
     </div>
   </div>
@@ -860,8 +860,10 @@ function startMatch(){
   state.playerScore = 0;
   state.aiScore = 0;
   state.dealer = Math.random() < 0.5 ? 'player' : 'ai';
-  state.record.curYou = 0;
-  state.record.curAI = 0;
+  if(state.record.curYou >= 2 || state.record.curAI >= 2){
+    state.record.curYou = 0;
+    state.record.curAI = 0;
+  }
   saveRecord();
   updateRecordUI();
   $('matchSummaryPanel').classList.add('hidden');
@@ -879,8 +881,8 @@ function checkMatchOver(){
       state.record.curAI++;
     }
 
-    if(state.record.curYou >= 3 || state.record.curAI >= 3){
-      if(state.record.curYou >= 3) state.record.seriesWins++;
+    if(state.record.curYou >= 2 || state.record.curAI >= 2){
+      if(state.record.curYou >= 2) state.record.seriesWins++;
       else state.record.seriesLosses++;
     }
 
